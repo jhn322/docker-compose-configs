@@ -1,0 +1,17 @@
+---
+version: "2.1"
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr-remux
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Stockholm
+    volumes:
+      - ./config:/config
+      - /mnt/drives/Media/Remux:/remux
+      - /path/to/downloads:/downloads
+    ports:
+      - 7879:7878
+    restart: unless-stopped

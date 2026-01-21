@@ -1,0 +1,22 @@
+version: '3'
+services:
+  ersatztv:
+    image: 'jasongdove/ersatztv:latest-nvidia'
+    container_name: ersatztv
+    environment:
+      - TZ=Europe/Stockholm
+    ports:
+      - '8409:8409'
+    volumes:
+      - ./config:/config
+      - /mnt/drives/Media/Anime:/anime
+      - /mnt/drives/Media/Movies:/movies
+      - /mnt/drives/Media/TV:/tv
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]

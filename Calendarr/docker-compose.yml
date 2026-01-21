@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  calendarr:
+    image: ghcr.io/jordanlambrecht/calendarr:latest
+    restart: "unless-stopped"
+    container_name: calendarr
+    environment:
+      USE_DISCORD: "true"
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL} # Reference the .env.example for more info
+      CALENDAR_URLS: >
+        [{
+          "url":"${ICS_URL_SONARR_1}",
+          "type":"tv"
+        }, {
+          "url":"${ICS_URL_RADARR_1}",
+          "type":"movie"
+        }]
+      CUSTOM_HEADER: "TV Guide - What's Up This Week"
+      TZ: "Europe/Stockholm" # Change to your timezone
+      SCHEDULE_TYPE: "WEEKLY" # Or "DAILY"
+      RUN_TIME: "06:00" # Time to run the job (HH:MM)
+    volumes:
+      - ./logs:/app/logs:rw

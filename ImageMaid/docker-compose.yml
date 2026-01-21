@@ -1,0 +1,11 @@
+version: "2.1"
+services:
+  plex-image-cleanup:
+    image: kometateam/imagemaid:develop
+    container_name: imagemaid
+    environment:
+      - TZ=Europe/Stockholm
+    volumes:
+      - /path/to/config:/config
+      - /path/to/plex:/plex
+    restart: unless-stopped

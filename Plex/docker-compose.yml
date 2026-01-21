@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  plex:
+    container_name: plex
+    image: lscr.io/linuxserver/plex
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=Europe/Stockholm
+      - PUID=1000
+      - PGID=1000
+      - VERSION=latest
+      - PLEX_CLAIM=claim-token
+    volumes:
+      - ./config:/config
+      - /mnt/drives/Media/Anime:/anime
+      - /mnt/drives/Media/Audiobooks:/audiobooks
+      - /mnt/drives/Media/Movies:/movies
+      - /mnt/drives/Media/Music:/music
+      - /mnt/drives/Media/Remux:/remux
+      - /mnt/drives/Media/Soundtracks:/soundtracks
+      - /mnt/drives/Media/TV:/tv
+      - /mnt/drives/Media/Videos:/videos
+    tmpfs:
+      - /transcode
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]

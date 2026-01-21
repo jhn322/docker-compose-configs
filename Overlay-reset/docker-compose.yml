@@ -1,0 +1,12 @@
+version: "2.1"
+services:
+  plex-overlay-reset:
+    image: kometateam/overlay-reset:develop
+    container_name: overlay-reset
+    environment:
+      - TZ=Europe/Stockholm
+    volumes:
+      - ./config:/config
+      - /path/to/assets:/asset
+      - /path/to/overlays:/original
+    restart: unless-stopped

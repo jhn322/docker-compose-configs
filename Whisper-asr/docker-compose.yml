@@ -1,0 +1,19 @@
+---
+version: "2.1"
+services:
+  whisperasr:
+    image: onerahmet/openai-whisper-asr-webservice:latest-gpu
+    container_name: whisperasr
+    environment:
+      - ASR_MODEL=large-v2
+      - ASR_ENGINE=faster_whisper
+    ports:
+      - 9002:9002
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [ gpu ]
+    restart: unless-stopped
