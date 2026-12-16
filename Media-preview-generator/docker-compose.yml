@@ -1,0 +1,24 @@
+services:
+  plex-previews-gpu:
+    image: stevezzau/media_preview_generator:latest
+    container_name: media-preview-generator
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Stockholm
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      - /path/to/media:/media:ro
+      - /path/to/plex/data/directory:/plex:rw
+      - ./config:/config:rw
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "9191:8080" 
+    deploy:
+       resources:
+         reservations:
+           devices:
+             - driver: nvidia
+               count: all
+               capabilities: [gpu]

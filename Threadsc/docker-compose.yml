@@ -1,0 +1,7 @@
+services:
+  threadsc:
+    build: .
+    container_name: threadsc
+    restart: unless-stopped
+    ports:
+      - "${SC_DOWNLOADER_BIND:-0.0.0.0}:${SC_DOWNLOADER_PORT:-8765}:8765"
